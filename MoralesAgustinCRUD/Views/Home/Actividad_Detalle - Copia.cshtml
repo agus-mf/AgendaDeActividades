@@ -1,0 +1,68 @@
+﻿
+@model MoralesAgustinCRUD.Models.ViewModels.ActividadVM
+@{
+    ViewData["Title"] = "Actividad_Detalle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (Model.oActividades.IdActividad == 0)
+{
+    <h1>Crear actividad</h1>
+}
+else
+{
+    <h1>Editar actividad</h1>
+}
+
+
+<div class="row">
+    <div class="col-sm-4">
+        <form asp-action="Actividad_Detalle" asp-controller="Home" method="post">
+            <input type="hidden" asp-for="oActividades.IdActividad" />
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="oActividades.Titulo">Titulo</label>
+                <input class="form-control form-control-sm" asp-for="oActividades.Titulo" type="text"/>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="oActividades.Descripcion">Descripcion</label>
+                <input class="form-control form-control-sm" asp-for="oActividades.Descripcion" type="text" />
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="oActividades.FechaVencimiento">Fecha de vencimiento</label>
+                <input class="form-control form-control-sm" asp-for="oActividades.FechaVencimiento" type="text" />
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="oActividades.Estado">Estado</label>
+                <input class="form-control form-control-sm" asp-for="oActividades.Estado" type="text" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="oActividades.UsuarioId">Usuario</label>
+                <select class="form-select form-select-sm" asp-for="oActividades.UsuarioId" asp-items="@Model.oListaUsuario">
+                    <option selected disabled>--  Seleccionar --</option>
+
+                </select>
+            </div>
+
+            <div class="mb-2">
+                @if (Model.oActividades.IdActividad == 0)
+                {
+                    <button class="btn btn-primary btn-sm w-25 " type="submit">Crear</button>
+                }
+                else
+                {
+                    <button class="btn btn-primary btn-sm w-25 " type="submit">Actualizar</button>
+                } 
+                <a class="btn btn-dark btn-sm" asp-action="Index" asp-controller="Home">Volver</a>
+
+            </div>
+           
+
+        </form>
+    </div>
+</div>
+

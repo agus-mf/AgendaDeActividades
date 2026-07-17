@@ -1,0 +1,29 @@
+﻿@model MoralesAgustinCRUD.Models.ViewModels.LoginVM
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Iniciar Sesión</h2>
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<form asp-action="Login" asp-controller="Home" method="post">
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+		<input class=" form-control form-control-sm w-25" asp-for="Email" class="form-control" />
+       
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Contrasena" class="form-label"></label>
+        <input class=" form-control form-control-sm w-25" asp-for="Contrasena" type="password" class="form-control" />
+        <span asp-validation-for="Contrasena" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+    <br />
+    <a asp-action="LogoutPortada" asp-controller="Home" class="btn btn-link">regresar al inicio</a>
+</form>
+

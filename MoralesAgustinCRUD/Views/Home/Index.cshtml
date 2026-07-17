@@ -1,0 +1,110 @@
+﻿@model List<MoralesAgustinCRUD.Models.Actividade>
+@{
+    ViewData["Title"] = "Home Page";
+    string rolUsuario = ViewBag.RolUsuario;
+}
+<link href="~/css/body.css" rel="stylesheet" />
+
+<div class="text-center">
+    <h1 class="display-4">Bienvenido</h1>
+    <br />
+    <div class="boton-derecha">
+        <a class="btn btn-dark btn-md" asp-action="Logout" asp-controller="Home">Cerrar sesión</a>
+    </div>
+    <hr />
+
+</div>
+@if (TempData["Nombre"] != null)
+{
+    <div class="alert alert-success mb-3">
+        Bienvenido, @TempData["Nombre"]
+        <a asp-action="Logout" asp-controller="Home" class="btn btn-link">Cerrar sesión</a>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5>Lista de actividades</h5>
+
+    </div>
+    <div class="card-body">
+        <a class="btn btn-success btn-sm" asp-action="Actividad_Detalle" asp-controller="Home" asp-route-IdActividades="0">Crear Nueva Actividad</a>
+        <hr />
+        <!--  <partial name="_TablaActividades" model="Model" />-->
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Titulo</th>
+                    <th>Descripcion</th>
+                    <th>Fecha de vencimiento</th>
+                    <th>Estado</th>
+                    <th>idUsuario</th>
+                    <th></th>
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Titulo</td>
+                        <td>@item.Descripcion</td>
+                        <td>@item.FechaVencimiento</td>
+                        <td>@item.Estado</td>
+                        <td>@item.oUsuario.Nombre</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" asp-action="Actividad_Detalle" asp-controller="Home" asp-route-IdActividad="@item.IdActividad">Editar</a>
+                            @if(ViewBag.RolUsuario == "Administrador")
+                            {
+                                 <a class="btn btn-danger btn-sm" asp-action="Eliminar" asp-controller="Home" asp-route-IdActividad="@item.IdActividad">Eliminar</a>
+                            }
+                           
+                        </td>
+                        
+                    </tr>
+                    
+                }
+
+            </tbody>
+    
+        </table>
+
+    </div>
+
+
+</div>
+
+<!-- Nueva sección de usuarios -->
+<div class="card mt-5">
+    <div class="card-header">
+        <h5>Lista de usuarios</h5>
+    </div>
+    <div class="card-body">
+        <a class="btn btn-success btn-sm mb-2" asp-action="Usuario_Detalle" asp-controller="Home" asp-route-id="0">Crear Nuevo Usuario</a>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in ViewBag.Usuarios as List<Usuario>)
+                {
+                    <tr>
+                        <td>@item.Nombre</td>
+                        <td>@item.Email</td>
+                        <td>@item.Rol</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" asp-action="Usuario_Detalle" asp-controller="Home" asp-route-id="@item.Id">Editar</a>
+                            <a class="btn btn-danger btn-sm" asp-action="EliminarUsuario" asp-controller="Home" asp-route-id="@item.Id">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

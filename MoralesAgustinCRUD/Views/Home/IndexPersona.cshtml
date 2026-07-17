@@ -1,0 +1,53 @@
+﻿@model List<MoralesAgustinCRUD.Models.Actividade>
+@{
+    ViewData["Title"] = "Mis Actividades";
+}
+<link href="~/css/body.css" rel="stylesheet" />
+
+<div class="text-center">
+    <h1 class="display-4">Bienvenido</h1>
+        <br />
+        <div class="boton-derecha">
+            <a class="btn btn-dark btn-md" asp-action="Logout" asp-controller="Home">Cerrar sesión</a>
+        </div>
+        <hr />
+
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Tus actividades</h5>
+		<!--<partial name="_TablaActividades" model="Model" /> -->
+	</div>
+    <div class="card-body">
+        <a class="btn btn-success btn-sm mb-3" asp-action="Actividad_Detalle" asp-controller="Home" asp-route-IdActividad="0">Crear Nueva Actividad</a>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Fecha Vencimiento</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Titulo</td>
+                        <td>@item.Descripcion</td>
+                        <td>@item.FechaVencimiento</td>
+                        <td>@item.Estado</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" asp-action="Actividad_Detalle" asp-route-IdActividad="@item.IdActividad">Editar</a>
+                            <a class="btn btn-danger btn-sm" asp-action="Eliminar" asp-route-IdActividad="@item.IdActividad">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

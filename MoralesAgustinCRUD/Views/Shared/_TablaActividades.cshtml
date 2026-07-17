@@ -1,0 +1,28 @@
+﻿@model List<MoralesAgustinCRUD.Models.Actividade>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Fecha Vencimiento</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Titulo</td>
+                <td>@item.Descripcion</td>
+                <td>@item.FechaVencimiento</td>
+                <td>@item.Estado</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-action="Actividad_Detalle" asp-route-IdActividad="@item.IdActividad">Editar</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Eliminar" asp-route-IdActividad="@item.IdActividad">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

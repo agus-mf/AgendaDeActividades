@@ -1,0 +1,59 @@
+﻿@model MoralesAgustinCRUD.Models.Actividade
+@{
+    ViewData["Title"] = "Eliminar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+int? usuarioId = HttpContext.Session.GetInt32("UsuarioId");
+string rol = HttpContext.Session.GetString("Rol");
+
+if (!usuarioId.HasValue)
+{
+    return RedirectToAction("Login");
+}
+
+<h3 class="text-danger">¿Estas seguro de eliminar la actividad?</h3>
+<hr/>
+<div class="row">
+    <div class="col-sm-4">
+        <form asp-action="Eliminar" asp-controller="Home" method="post">
+            <input type="hidden" asp-for="IdActividad" />
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="Titulo">Titulo</label>
+                <input class="form-control form-control-sm" asp-for="Titulo" type="text" disabled/>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="Descripcion">Descripcion</label>
+                <input class="form-control form-control-sm" asp-for="Descripcion" type="text" disabled />
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="FechaVencimiento">Fecha de vencimiento</label>
+                <input class="form-control form-control-sm" asp-for="FechaVencimiento" type="text" disabled />
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label" asp-for="Estado">Estado</label>
+                <input class="form-control form-control-sm" asp-for="Estado" type="text" disabled/>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="UsuarioId">Usuario</label>
+                <input class="form-control form-control-sm" asp-for="oUsuario.Email" type="text" disabled/>
+             
+            </div>
+
+            <div class="mb-2">
+                <button class="btn btn-danger btn-sm w-25 " type="submit">Eliminar</button>
+                <a class="btn btn-dark btn-sm w-25" asp-action="Index" asp-controller="Home">Volver</a>
+
+            </div>
+
+
+        </form>
+    </div>
+</div>
+
+
+

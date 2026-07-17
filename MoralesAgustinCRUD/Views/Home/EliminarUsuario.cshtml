@@ -1,0 +1,18 @@
+﻿@model MoralesAgustinCRUD.Models.Usuario
+@{
+    ViewData["Title"] = "EliminarUsuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3>¿Estás seguro de eliminar este usuario?</h3>
+<p><strong>Nombre:</strong> @Model.Nombre</p>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Rol:</strong> @Model.Rol</p>
+
+
+<form asp-action="EliminarUsuario" asp-controller="Home" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+    <a class="btn btn-secondary btn-sm" asp-action="Index" asp-controller="Home">Cancelar</a>
+</form>
+
